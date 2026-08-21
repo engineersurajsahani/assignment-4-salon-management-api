@@ -4,6 +4,9 @@ A RESTful Salon Management API built using Node.js, Express.js, Supabase, JWT Au
 
 The API provides functionality for managing salons, salon services, user registration and login, authentication, filtering, and CRUD operations.
 
+## 🚀 Live Deployed Link:
+https://salon-management-api-th4f.onrender.com/
+
 ## 🚀 Features
 
 - User registration and login

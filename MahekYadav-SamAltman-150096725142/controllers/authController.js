@@ -10,7 +10,6 @@ const register = async (req, res) => {
     try {
         const { username, email, password } = req.body;
 
-        // Validation
         if (!username || !email || !password) {
             return res.status(400).json({
                 message: "Username, email and password are required"
@@ -29,7 +28,6 @@ const register = async (req, res) => {
             });
         }
 
-        // Check existing user
         const existingUser = await getUserByEmail(email);
 
         if (existingUser) {
@@ -38,10 +36,8 @@ const register = async (req, res) => {
             });
         }
 
-        // Hash password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Create user
         const user = await createUser({
             username,
             email,

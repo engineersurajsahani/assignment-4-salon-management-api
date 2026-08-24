@@ -51,8 +51,6 @@ A REST API for managing **users, salons, and salon services** using **Node.js, E
 
 After login, use the returned JWT token in the request header:
 
-`token: YOUR_JWT_TOKEN`
-
 Protected salon and service routes require authentication through JWT middleware.
 
 The API also includes a simple request logger that logs the HTTP method and request path.

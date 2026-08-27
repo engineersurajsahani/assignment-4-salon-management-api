@@ -82,3 +82,6 @@ TOKEN=$(curl -s -X POST localhost:3000/api/auth/login -H "Content-Type: applicat
 curl -X POST localhost:3000/api/salons -H "Content-Type: application/json" \
   -H "Authorization: Bearer $TOKEN" -d '{"name":"Glow Salon","address":"123 Main St"}'
 ```
+## Deploy Link
+
+https://salon-management-api-siq6.onrender.com/api

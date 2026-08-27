@@ -228,12 +228,12 @@ HTTP status.
 # Register
 curl -X POST http://localhost:5000/register \
   -H "Content-Type: application/json" \
-  -d '{"username":"aditya","email":"aditya@example.com","password":"secret123"}'
+  -d '{"username":"anant","email":"anant@example.com","password":"secret123"}'
 
 # Login and capture the token
 TOKEN=$(curl -s -X POST http://localhost:5000/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"aditya@example.com","password":"secret123"}' \
+  -d '{"email":"anant@example.com","password":"secret123"}' \
   | node -pe "JSON.parse(require('fs').readFileSync(0)).data.token")
 
 # Create a salon

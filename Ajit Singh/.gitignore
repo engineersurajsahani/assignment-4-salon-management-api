@@ -16,7 +16,7 @@ yarn-error.log*
 pnpm-debug.log*
 
 # OS metadata & caches
-.DS_Store
+# .DS_Store
 .DS_Store?
 ._*
 .Spotlight-V100

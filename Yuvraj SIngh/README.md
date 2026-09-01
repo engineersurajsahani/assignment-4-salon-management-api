@@ -109,7 +109,7 @@ SUPABASE_KEY=your_supabase_anon_key_here
 
 ### 1. Navigate to Project Directory
 ```bash
-cd "Ajit Singh Assignment 4/salonapi"
+cd "yuvraj Singh Assignment 4/salonapi"
 ```
 
 ### 2. Install Dependencies
@@ -166,8 +166,8 @@ http://localhost:4000
 - **Request Body**:
 ```json
 {
-  "username": "Ajit Singh",
-  "email": "ajit@example.com",
+  "username": "yuvraj Singh",
+  "email": "yuvraj@example.com",
   "password": "password123"
 }
 ```
@@ -177,8 +177,8 @@ http://localhost:4000
   "message": "User registered successfully",
   "user": {
     "id": "a1b2c3d4-...",
-    "username": "Ajit Singh",
-    "email": "ajit@example.com"
+    "username": "yuvraj Singh",
+    "email": "yuvraj@example.com"
   }
 }
 ```
@@ -196,7 +196,7 @@ http://localhost:4000
 - **Request Body**:
 ```json
 {
-  "email": "ajit@example.com",
+  "email": "yuvraj@example.com",
   "password": "password123"
 }
 ```
@@ -380,14 +380,14 @@ http://localhost:4000
 ```bash
 curl -X POST http://localhost:4000/register \
   -H "Content-Type: application/json" \
-  -d '{"username":"Ajit","email":"ajit@test.com","password":"mypassword"}'
+  -d '{"username":"yuvraj","email":"yuvraj@test.com","password":"mypassword"}'
 ```
 
 ### 2. Login:
 ```bash
 curl -X POST http://localhost:4000/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"ajit@test.com","password":"mypassword"}'
+  -d '{"email":"yuvraj@test.com","password":"mypassword"}'
 ```
 
 ### 3. Get all salons:

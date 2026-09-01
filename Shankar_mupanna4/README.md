@@ -8,7 +8,7 @@ The project is built using **Node.js**, **Express.js**, **Supabase**, **JWT Auth
 
 **Live URL:**
 
-`https://assignment-4-salon-management-api.onrender.com/`
+https://assignment-4-salon-management-api.onrender.com/
 
 Example:
 
@@ -742,7 +742,7 @@ The application is deployed using Render.
 
 **Deployment URL:**
 
-`[YOUR_RENDER_DEPLOYED_LINK](https://assignment-4-salon-management-api.onrender.com/)`
+`https://assignment-4-salon-management-api.onrender.com/`
 
 The environment variables are securely configured in Render and are not exposed in the GitHub repository.
 
@@ -758,10 +758,7 @@ All API endpoints can be tested using:
 
 Example:
 
-```bash
-curl [YOUR_RENDER_DEPLOYED_LINK](https://assignment-4-salon-management-api.onrender.com/)/salons
-```
-
+https://assignment-4-salon-management-api.onrender.com/
 ---
 
 # Author

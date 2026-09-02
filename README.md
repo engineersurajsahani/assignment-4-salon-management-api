@@ -6,6 +6,8 @@ The API provides CRUD operations for salons and services, secure user registrati
 
 ## 📌 Project Overview
 
+Link: https://salon-management-api-m1lg.onrender.com
+
 The **Salon Management API** allows users to:
 
 * Register and log in securely.

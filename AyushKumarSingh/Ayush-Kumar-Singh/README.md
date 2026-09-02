@@ -53,3 +53,6 @@ Protected routes require an `Authorization: Bearer <token>` header using the tok
 ## Author
 
 **Ayush Kumar Singh**
+
+## Deployed Link
+https://assignment-4-salon-management-api-cue3.onrender.com

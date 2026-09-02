@@ -402,3 +402,5 @@ curl -X POST http://localhost:4000/salons \
   -H "Authorization: Bearer YOUR_TOKEN_HERE" \
   -d '{"name":"Stylers","city":"Bhubaneswar","address":"Chandrasekharpur","rating":4.7}'
 ```
+
+Deploy Link:-https://assignment-4-salon-management-api-8rg4.onrender.com/

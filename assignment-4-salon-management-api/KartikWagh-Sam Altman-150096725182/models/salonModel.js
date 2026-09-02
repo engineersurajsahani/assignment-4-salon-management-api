@@ -1,5 +1,5 @@
 const supabase = require("../config/supabase");
-
+//getallsalon
 const getAllSalons = async () => {
     const { data, error } = await supabase
         .from("salons")
@@ -12,7 +12,7 @@ const getAllSalons = async () => {
 
     return data;
 };
-
+//by id
 const getSalonById = async (id) => {
     const { data, error } = await supabase
         .from("salons")
@@ -40,7 +40,7 @@ const createSalon = async (salonData) => {
 
     return data;
 };
-
+//update salon details
 const updateSalon = async (id, salonData) => {
     const { data, error } = await supabase
         .from("salons")

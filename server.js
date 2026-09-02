@@ -1,9 +1,9 @@
+require("dotenv").config();
+
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const supabase = require("./config/db");
-
-require("dotenv").config();
 
 const app = express();
 
@@ -134,10 +134,8 @@ app.use("/", salonRouter);
 
 const PORT = process.env.PORT || 4000;
 
-app.listen(PORT, (err) => {
-    if (err) {
-        console.error("Failed to start server:", err);
-        process.exit(1);
-    }
+app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
+
+module.exports = app;

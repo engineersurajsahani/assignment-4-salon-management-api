@@ -402,3 +402,5 @@ curl -X POST http://localhost:4000/salons \
   -H "Authorization: Bearer YOUR_TOKEN_HERE" \
   -d '{"name":"Stylers","city":"Bhubaneswar","address":"Chandrasekharpur","rating":4.7}'
 ```
+
+live link-https://tanay-shelar-assignment-4-salon-j0es.onrender.com

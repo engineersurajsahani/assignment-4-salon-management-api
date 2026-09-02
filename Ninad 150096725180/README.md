@@ -108,3 +108,5 @@ A pre-configured Thunder Client collection is included in the project:
 2. Click on **Collections** → **Import**.
 3. Select `thunder-collection_SalonManagementAPI.json`.
 4. Run requests for all public and protected routes!
+
+https://ninad-assignment-4-salon-management-api-2gga.onrender.com

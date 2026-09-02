@@ -1,0 +1,9 @@
+{
+  "name": "salon-management-api",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "cd \"Tanay shelar\" && node server.js",
+    "dev": "cd \"Tanay shelar\" && node server.js"
+  }
+}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salons</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="config.js"></script>
+  </head>
+  <body>
+    <h1 id="heading">Salons</h1>
+
+    <div>
+      <label for="city-filter">Filter by City : </label>
+      <input type="text" id="city-filter" />
+      <button onclick="filterByCity()">SEARCH</button>
+      <button onclick="showAll()">SHOW ALL</button>
+      <button onclick="showTop()">TOP 5</button>
+    </div>
+
+    <br />
+
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>City</th>
+          <th>Address</th>
+          <th>Rating</th>
+          <th>SERVICES</th>
+          <th>EDIT</th>
+          <th>DELETE</th>
+        </tr>
+      </thead>
+      <tbody id="salon-rows"></tbody>
+    </table>
+
+    <br />
+
+    <button onclick="location.href = 'salon-form.html'">ADD</button>
+    <button onclick="location.href = 'available-services.html'">
+      AVAILABLE SERVICES
+    </button>
+    <button onclick="handleLogout()">LOGOUT</button>
+
+    <script>
+      // which list is showing: "/salons", "/salons/top" or "/salons/city/<name>"
+      let currentPath = "/salons";
+
+      function loadSalons() {
+        callApi(currentPath)
+          .then(({ response, data }) => {
+            console.log(data);
+
+            if (response.status !== 200) {
+              showError(data.message || "could not load salons!");
+              return;
+            }
+
+            const rows = document.getElementById("salon-rows");
+            rows.innerHTML = "";
+
+            data.forEach((s) => {
+              const tr = document.createElement("tr");
+
+              [s.name, s.city, s.address, s.rating].forEach((value) => {
+                const td = document.createElement("td");
+                td.textContent = value === null ? "-" : value;
+                tr.appendChild(td);
+              });
+
+              tr.appendChild(
+                buttonCell("SERVICES", () => {
+                  location.href = `services.html?id=${s.id}`;
+                }),
+              );
+              tr.appendChild(
+                buttonCell("EDIT", () => {
+                  location.href = `salon-form.html?id=${s.id}`;
+                }),
+              );
+              tr.appendChild(buttonCell("DELETE", () => handleDelete(s.id)));
+
+              rows.appendChild(tr);
+            });
+          })
+          .catch((error) => {
+            console.log(error);
+            showError("could not load salons!");
+          });
+      }
+
+      function buttonCell(label, onClick) {
+        const td = document.createElement("td");
+        const button = document.createElement("button");
+        button.textContent = label;
+        button.onclick = onClick;
+        td.appendChild(button);
+        return td;
+      }
+
+      function filterByCity() {
+        const city = document.getElementById("city-filter").value.trim();
+
+        if (!city) {
+          showError("please enter a city!");
+          return;
+        }
+
+        currentPath = `/salons/city/${encodeURIComponent(city)}`;
+        document.getElementById("heading").textContent = `Salons in ${city}`;
+        loadSalons();
+      }
+
+      function showAll() {
+        currentPath = "/salons";
+        document.getElementById("heading").textContent = "Salons";
+        document.getElementById("city-filter").value = "";
+        loadSalons();
+      }
+
+      function showTop() {
+        currentPath = "/salons/top";
+        document.getElementById("heading").textContent = "Top 5 Salons";
+        loadSalons();
+      }
+
+      function handleDelete(id) {
+        Swal.fire({
+          icon: "warning",
+          title: "Are you sure?",
+          text: "this salon and its services will be deleted",
+          showCancelButton: true,
+          confirmButtonText: "Yes, delete it",
+        }).then((result) => {
+          if (!result.isConfirmed) {
+            return;
+          }
+
+          callApi(`/salons/${id}`, "DELETE")
+            .then(({ response, data }) => {
+              console.log(data);
+
+              if (handleUnauthorized(response, data)) {
+                return;
+              }
+
+              if (response.status === 200) {
+                showSuccess("salon deleted successfully");
+                loadSalons();
+              } else {
+                showError(data.message || "Something went wrong!");
+              }
+            })
+            .catch((error) => {
+              console.log(error);
+              showError("could not reach the server!");
+            });
+        });
+      }
+
+      function handleLogout() {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        location.href = "index.html";
+      }
+
+      if (requireLogin()) {
+        loadSalons();
+      }
+    </script>
+  </body>
+</html>

@@ -1,6 +1,3 @@
--- Run this once in the Supabase SQL editor to create the three tables
--- the API talks to. gen_random_uuid() comes with Postgres 13+.
-
 create table if not exists users (
   id         uuid primary key default gen_random_uuid(),
   username   text not null,
@@ -19,8 +16,6 @@ create table if not exists salons (
 );
 
 create table if not exists services (
-  -- on delete cascade: removing a salon removes its services too,
-  -- so the API does not have to clean them up by hand.
   id           uuid primary key default gen_random_uuid(),
   salon_id     uuid not null references salons (id) on delete cascade,
   service_name text not null,
@@ -32,8 +27,6 @@ create table if not exists services (
 
 create index if not exists services_salon_id_idx on services (salon_id);
 
--- Row Level Security is left off for this assignment: auth is handled by the
--- JWT middleware in the API, and the anon key would otherwise be blocked.
 alter table users    disable row level security;
 alter table salons   disable row level security;
 alter table services disable row level security;

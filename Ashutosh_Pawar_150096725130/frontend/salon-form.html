@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salon</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="config.js"></script>
+  </head>
+  <body>
+    <h1 id="heading">Add Salon</h1>
+
+    <div>
+      <label for="name">Name : </label>
+      <input type="text" id="name" />
+    </div>
+
+    <div>
+      <label for="city">City : </label>
+      <input type="text" id="city" />
+    </div>
+
+    <div>
+      <label for="address">Address : </label>
+      <input type="text" id="address" />
+    </div>
+
+    <div>
+      <label for="rating">Rating (0-5) : </label>
+      <input type="number" id="rating" min="0" max="5" step="0.1" />
+    </div>
+
+    <br />
+
+    <div>
+      <button onclick="handleSubmit()">Submit</button>
+      <button onclick="location.href = 'salons.html'">Back</button>
+    </div>
+
+    <script>
+      // ?id=... means we are editing, no id means adding
+      const id = new URLSearchParams(location.search).get("id");
+      const fields = ["name", "city", "address", "rating"];
+
+      function loadSalon() {
+        document.getElementById("heading").textContent = "Edit Salon";
+
+        callApi(`/salons/${id}`)
+          .then(({ response, data }) => {
+            console.log(data);
+
+            if (response.status !== 200) {
+              showError(data.message || "could not load salon!");
+              return;
+            }
+
+            fields.forEach((field) => {
+              document.getElementById(field).value = data[field] ?? "";
+            });
+          })
+          .catch((error) => {
+            console.log(error);
+            showError("could not reach the server!");
+          });
+      }
+
+      function handleSubmit() {
+        const rating = document.getElementById("rating").value;
+        const body = {
+          name: document.getElementById("name").value,
+          city: document.getElementById("city").value,
+          address: document.getElementById("address").value,
+          // address and rating are optional, empty rating -> null
+          rating: rating === "" ? null : Number(rating),
+        };
+
+        if (rating !== "" && (body.rating < 0 || body.rating > 5)) {
+          showError("rating must be between 0 and 5!");
+          return;
+        }
+
+        const request = id
+          ? callApi(`/salons/${id}`, "PUT", body)
+          : callApi("/salons", "POST", body);
+
+        request
+          .then(({ response, data }) => {
+            console.log(data);
+
+            if (handleUnauthorized(response, data)) {
+              return;
+            }
+
+            if (response.status === 200 || response.status === 201) {
+              showSuccess(data.message).then(() => {
+                location.href = "salons.html";
+              });
+            } else {
+              showError(data.message || "Something went wrong!");
+            }
+          })
+          .catch((error) => {
+            console.log(error);
+            showError("could not reach the server!");
+          });
+      }
+
+      if (requireLogin() && id) {
+        loadSalon();
+      }
+    </script>
+  </body>
+</html>

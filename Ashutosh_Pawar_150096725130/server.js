@@ -3,6 +3,7 @@
 require("dotenv").config();
 
 const express = require("express");
+const cors = require("cors");
 const logger = require("./middleware/logger");
 const authRoutes = require("./routes/authRoutes");
 const salonRoutes = require("./routes/salonRoutes");
@@ -11,6 +12,7 @@ const serviceRoutes = require("./routes/serviceRoutes");
 const app = express();
 const PORT = process.env.PORT || 4000;
 
+app.use(cors());
 app.use(express.json());
 app.use(logger);
 

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Available Services</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="config.js"></script>
+  </head>
+  <body>
+    <h1>Available Services</h1>
+
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Price</th>
+          <th>Duration</th>
+          <th>SALON</th>
+        </tr>
+      </thead>
+      <tbody id="service-rows"></tbody>
+    </table>
+
+    <br />
+
+    <button onclick="location.href = 'salons.html'">Back</button>
+
+    <script>
+      function loadAvailable() {
+        callApi("/services/available")
+          .then(({ response, data }) => {
+            console.log(data);
+
+            if (response.status !== 200) {
+              showError(data.message || "could not load services!");
+              return;
+            }
+
+            const rows = document.getElementById("service-rows");
+            rows.innerHTML = "";
+
+            data.forEach((service) => {
+              const tr = document.createElement("tr");
+
+              [service.service_name, service.price, service.duration || "-"].forEach(
+                (value) => {
+                  const td = document.createElement("td");
+                  td.textContent = value;
+                  tr.appendChild(td);
+                },
+              );
+
+              const td = document.createElement("td");
+              const button = document.createElement("button");
+              button.textContent = "VIEW";
+              button.onclick = () => {
+                location.href = `services.html?id=${service.salon_id}`;
+              };
+              td.appendChild(button);
+              tr.appendChild(td);
+
+              rows.appendChild(tr);
+            });
+          })
+          .catch((error) => {
+            console.log(error);
+            showError("could not load services!");
+          });
+      }
+
+      if (requireLogin()) {
+        loadAvailable();
+      }
+    </script>
+  </body>
+</html>

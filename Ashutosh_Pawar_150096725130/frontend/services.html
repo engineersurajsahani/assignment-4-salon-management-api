@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="config.js"></script>
+  </head>
+  <body>
+    <h1 id="heading">Services</h1>
+
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Price</th>
+          <th>Duration</th>
+          <th>Available</th>
+          <th>EDIT</th>
+          <th>DELETE</th>
+        </tr>
+      </thead>
+      <tbody id="service-rows"></tbody>
+    </table>
+
+    <h2 id="form-heading">Add Service</h2>
+
+    <div>
+      <label for="serviceName">Service Name : </label>
+      <input type="text" id="serviceName" />
+    </div>
+
+    <div>
+      <label for="price">Price : </label>
+      <input type="number" id="price" min="0" />
+    </div>
+
+    <div>
+      <label for="duration">Duration : </label>
+      <input type="text" id="duration" placeholder="e.g. 30 mins" />
+    </div>
+
+    <div>
+      <label for="isAvailable">Available : </label>
+      <input type="checkbox" id="isAvailable" checked />
+    </div>
+
+    <br />
+
+    <div>
+      <button onclick="handleSubmit()">Submit</button>
+      <button onclick="resetForm()">Clear</button>
+      <button onclick="location.href = 'salons.html'">Back</button>
+    </div>
+
+    <script>
+      const salonId = new URLSearchParams(location.search).get("id");
+      // set when EDIT is clicked, null while adding
+      let editingServiceId = null;
+
+      function loadSalonName() {
+        callApi(`/salons/${salonId}`)
+          .then(({ response, data }) => {
+            if (response.status === 200) {
+              document.getElementById("heading").textContent =
+                `Services - ${data.name}`;
+            }
+          })
+          .catch((error) => console.log(error));
+      }
+
+      function loadServices() {
+        callApi(`/salons/${salonId}/services`)
+          .then(({ response, data }) => {
+            console.log(data);
+
+            if (response.status !== 200) {
+              showError(data.message || "could not load services!");
+              return;
+            }
+
+            const rows = document.getElementById("service-rows");
+            rows.innerHTML = "";
+
+            // API returns snake_case columns straight from Postgres
+            data.forEach((service) => {
+              const tr = document.createElement("tr");
+
+              [
+                service.service_name,
+                service.price,
+                service.duration || "-",
+                service.is_available ? "Yes" : "No",
+              ].forEach((value) => {
+                const td = document.createElement("td");
+                td.textContent = value;
+                tr.appendChild(td);
+              });
+
+              tr.appendChild(buttonCell("EDIT", () => startEdit(service)));
+              tr.appendChild(
+                buttonCell("DELETE", () => handleDelete(service.id)),
+              );
+
+              rows.appendChild(tr);
+            });
+          })
+          .catch((error) => {
+            console.log(error);
+            showError("could not load services!");
+          });
+      }
+
+      function buttonCell(label, onClick) {
+        const td = document.createElement("td");
+        const button = document.createElement("button");
+        button.textContent = label;
+        button.onclick = onClick;
+        td.appendChild(button);
+        return td;
+      }
+
+      function startEdit(service) {
+        editingServiceId = service.id;
+        document.getElementById("form-heading").textContent = "Edit Service";
+        document.getElementById("serviceName").value = service.service_name;
+        document.getElementById("price").value = service.price;
+        document.getElementById("duration").value = service.duration || "";
+        document.getElementById("isAvailable").checked = service.is_available;
+      }
+
+      function resetForm() {
+        editingServiceId = null;
+        document.getElementById("form-heading").textContent = "Add Service";
+        document.getElementById("serviceName").value = "";
+        document.getElementById("price").value = "";
+        document.getElementById("duration").value = "";
+        document.getElementById("isAvailable").checked = true;
+      }
+
+      function handleSubmit() {
+        const price = document.getElementById("price").value;
+        // the API takes camelCase in the body
+        const body = {
+          serviceName: document.getElementById("serviceName").value,
+          price: price === "" ? undefined : Number(price),
+          duration: document.getElementById("duration").value,
+          isAvailable: document.getElementById("isAvailable").checked,
+        };
+
+        const request = editingServiceId
+          ? callApi(`/services/${editingServiceId}`, "PUT", body)
+          : callApi(`/salons/${salonId}/services`, "POST", body);
+
+        request
+          .then(({ response, data }) => {
+            console.log(data);
+
+            if (handleUnauthorized(response, data)) {
+              return;
+            }
+
+            if (response.status === 200 || response.status === 201) {
+              showSuccess(data.message);
+              resetForm();
+              loadServices();
+            } else {
+              showError(data.message || "Something went wrong!");
+            }
+          })
+          .catch((error) => {
+            console.log(error);
+            showError("could not reach the server!");
+          });
+      }
+
+      function handleDelete(serviceId) {
+        Swal.fire({
+          icon: "warning",
+          title: "Are you sure?",
+          text: "this service will be deleted",
+          showCancelButton: true,
+          confirmButtonText: "Yes, delete it",
+        }).then((result) => {
+          if (!result.isConfirmed) {
+            return;
+          }
+
+          callApi(`/services/${serviceId}`, "DELETE")
+            .then(({ response, data }) => {
+              console.log(data);
+
+              if (handleUnauthorized(response, data)) {
+                return;
+              }
+
+              if (response.status === 200) {
+                showSuccess("service deleted successfully");
+                loadServices();
+              } else {
+                showError(data.message || "Something went wrong!");
+              }
+            })
+            .catch((error) => {
+              console.log(error);
+              showError("could not reach the server!");
+            });
+        });
+      }
+
+      if (requireLogin()) {
+        loadSalonName();
+        loadServices();
+      }
+    </script>
+  </body>
+</html>

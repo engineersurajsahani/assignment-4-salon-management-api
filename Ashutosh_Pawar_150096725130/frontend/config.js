@@ -6,7 +6,7 @@ const isLocal =
 
 const API_BASE_URL = isLocal
   ? "http://localhost:4000"
-  : "RENDER_URL_HERE";
+  : "https://assignment-4-salon-management-api-8c88.onrender.com";
 
 // fetch wrapper: adds the JWT if we have one and returns { response, data }
 function callApi(path, method, body) {

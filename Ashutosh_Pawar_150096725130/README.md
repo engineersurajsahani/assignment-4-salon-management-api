@@ -3,7 +3,16 @@
 Assignment 4 — Ashutosh Pawar (150096725130)
 
 A salon management REST API built with Express and Supabase (hosted Postgres), with JWT
-authentication on all write routes. Salons own services through a foreign key.
+authentication on all write routes. Salons own services through a foreign key. A simple
+HTML frontend in `frontend/` uses the API.
+
+## Live demo
+
+- Frontend (Vercel): https://salon-webapp-ten.vercel.app
+- API (Render): https://assignment-4-salon-management-api-8c88.onrender.com
+
+The API runs on Render's free tier, so the first request after a period of inactivity
+can take up to a minute while the server wakes up.
 
 ## Tech stack
 
@@ -12,6 +21,8 @@ authentication on all write routes. Salons own services through a foreign key.
 - jsonwebtoken for auth tokens
 - bcryptjs for password hashing
 - dotenv for config
+- cors so the frontend can call the API from another domain
+- Frontend: plain HTML + JavaScript, SweetAlert2 for alerts (no build step)
 
 ## Project structure
 
@@ -35,6 +46,15 @@ Ashutosh_Pawar_150096725130/
 ├── middleware/
 │   ├── auth.js                   # Bearer token check
 │   └── logger.js                 # request logger
+├── frontend/
+│   ├── config.js                 # API URL + shared fetch helper
+│   ├── index.html                # home: register / login
+│   ├── register.html
+│   ├── login.html                # stores the JWT in localStorage
+│   ├── salons.html               # list, filter by city, top 5, delete
+│   ├── salon-form.html           # add / edit a salon
+│   ├── services.html             # a salon's services
+│   └── available-services.html   # all available services
 ├── schema.sql                    # table definitions for the Supabase SQL editor
 ├── requests.http                 # sample requests
 ├── .env.example                  # environment template
@@ -56,8 +76,19 @@ npm start                 # or: npm run dev
 
 Server runs at `http://localhost:4000`.
 
+**Frontend:** open `frontend/index.html` in the browser, or serve the folder
+(e.g. `npx serve frontend`). When opened locally it talks to `http://localhost:4000`,
+otherwise to the Render URL set in `frontend/config.js`.
+
 Unlike Mongoose there is no connection to open — the Supabase client just holds the
 project URL and key, and every query goes out as an HTTP request.
+
+## Deployment
+
+- **API** on Render: root directory `Ashutosh_Pawar_150096725130`, build `npm install`,
+  start `npm start`. Set `SUPABASE_URL`, `SUPABASE_KEY` (publishable / anon key) and
+  `JWT_SECRET`. Render provides `PORT`.
+- **Frontend** on Vercel: the `frontend/` folder deployed as static files.
 
 ### Environment variables
 
